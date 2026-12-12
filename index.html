@@ -257,6 +257,7 @@
   .kpi span{display:block;margin-top:7px;color:var(--muted);font-size:.9rem;line-height:1.45}
   .dash-body h4{font-size:1.1rem;font-weight:800;margin:30px 0 6px;letter-spacing:-.01em}
   .dash-body h4:first-child{margin-top:0}
+  .dash-body .dash-cols h4:first-child{margin-top:30px}
   .dash-sub{color:var(--muted);font-size:.95rem;margin-bottom:14px;max-width:52em}
   .dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
   .dash-cols p{color:var(--ink-2);font-size:.95rem}
@@ -880,6 +881,8 @@
           drive both delight and disappointment. Monetisation (“money”), bugs and servers are where
           goodwill is lost.</p>
 
+        <h4>Key findings</h4>
+        <ul class="findings"><li><strong>Scale and join:</strong> 283,983 Metacritic user reviews and 8,896 sales records (2000–2020) were brought together; 826 games matched across both sources to form the joined modelling set, with a 76.4% profit “hit” rate.</li><li><strong>Platform economics:</strong> hit rates varied sharply by platform in that set — PC titles hit 92.3% of the time, against 56.1% for PS3 titles — so platform, not review scores, drove much of the gap.</li><li><strong>Cost, not scores:</strong> critic and user scores were near-uncorrelated with global sales (r ≈ −0.01); lower production cost, not higher scores, separated hits from misses, and production cost was the top Random Forest feature (importance 0.27).</li><li><strong>Reframing the question worked:</strong> revenue point-forecasts were too weak (log-sales regression R² 0.40–0.49; sales-rate regression R² ≈ 0 to negative), whereas hit/miss classification reached 81% accuracy and AUC 0.84 with Logistic Regression as presented in the project summary (notebook outputs: 74% / AUC 0.80), ahead of Random Forest (0.78), SVM (0.71) and Neural Net (0.56).</li><li><strong>What players value:</strong> TF-IDF text mining put story, graphics, gameplay and character at the top of both praise and complaints; monetisation (“money”), bugs and servers are where goodwill is lost.</li></ul>
         <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; caveats</h5><p>The joined modelling set covers 826 of the 8,896 sales records (9.3%) — the share that could be matched to Metacritic information — and the hit/miss classes are imbalanced at 76% profit / 24% loss, so headline accuracy should be read against that base rate. Sales and production-cost units in the 2000–2020 file are undocumented in the repository, so those values are presented as dataset values rather than industry totals. Classification figures are as presented in the project summary; the notebooks record slightly different runs (logistic regression 74% accuracy, AUC 0.80), and both are retained in the repository for transparency.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>“From Pixels to Profits” was a five-person team project (January 2024) by Ang Mei Chi, Lew Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit and Ong Wee Yang. This repository is Michael's copy of the shared project materials — data, notebooks and the 52-slide project summary.</p></div></div>
       </div>
     </article>
@@ -968,8 +971,7 @@
         <p class="cat">Big data analytics · “App-stracting Insights”</p>
         <h3>Mobile Application Analytics</h3>
         <p>Ingesting Apple App Store and Google Play data at scale, wrangling it into
-          analysis-ready form, and modelling it two ways — classification and recommender models.
-          Built during my NUS MTech, drawing on the Big Data Analytics elective.</p>
+          analysis-ready form, and modelling it two ways — classification and recommender models.</p>
         <div class="dash-links">
           <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/appStoreAnalytics/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
           <a class="repo-link" href="https://github.com/Michaelwwk/appStoreAnalytics" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
