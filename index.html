@@ -1,0 +1,1598 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Michael Wong Wai Kit — Senior Data Analyst in Singapore specialising in business intelligence, ETL development and public-sector analytics delivery." />
+<link rel="icon" href="data:," />
+<title>Michael Wong Wai Kit — Senior Data Analyst | Business Intelligence &amp; ETL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6f8; --surface:#ffffff; --surface-2:#eaf0f4; --ink:#10233c; --ink-2:#3d526b;
+    --muted:#5b6f84; --line:#d7e1e9; --navy:#0d2a4a; --teal:#0b7a78;
+    --teal-soft:#e2f1f0; --hero-ink:#f2f7fb;
+    --hero-muted:#b9cbdc; --shadow:0 18px 44px rgba(13,42,74,.10);
+    --radius:18px; --max:1180px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a1420; --surface:#101e2e; --surface-2:#16283c; --ink:#e8f0f7; --ink-2:#c2d2e1;
+      --muted:#93a9bd; --line:#243a50; --navy:#0d2a4a; --teal:#3ec2bd; --teal-soft:#123231;
+ --shadow:0 18px 44px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{animation:none!important;transition:none!important} }
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Libre Franklin",-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  h1,h2,h3,h4,h5{line-height:1.12;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav-in{max-width:var(--max);margin:0 auto;padding:0 22px;display:flex;align-items:center;gap:6px;
+    overflow-x:auto;scrollbar-width:none}
+  .nav-in::-webkit-scrollbar{display:none}
+  .nav-in a{color:var(--ink-2);text-decoration:none;font-size:.9rem;font-weight:600;
+    padding:14px 11px;white-space:nowrap;border-bottom:2px solid transparent;min-height:44px;display:flex;align-items:center}
+  .nav-in a:hover,.nav-in a.active{color:var(--teal);border-bottom-color:var(--teal)}
+  .nav-cta{margin-left:auto}
+  .nav-in a.nav-cta{background:var(--navy);color:#fff;border-radius:9px;padding:9px 16px;margin-top:6px;margin-bottom:6px;border-bottom:none}
+  @media (prefers-color-scheme: dark){ .nav-in a.nav-cta{background:var(--teal);color:#06201f} }
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(150deg,#0a2240 0%,#0d2a4a 55%,#0e3a5c 100%);color:var(--hero-ink);
+    position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;
+    background:
+      repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 1px,transparent 1px 72px),
+      repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 72px);
+    mask-image:linear-gradient(180deg,#000 55%,transparent)}
+  .hero-in{position:relative;padding-top:64px;padding-bottom:58px;display:grid;grid-template-columns:1.25fr .85fr;gap:48px;align-items:center}
+  .eyebrow{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#7fd1cc;margin-bottom:18px}
+  .hero h1{font-size:clamp(2.5rem,6vw,4.3rem);font-weight:800}
+  .hero .role{font-size:clamp(1.15rem,2.6vw,1.5rem);font-weight:600;color:#cfe2f0;margin-top:14px}
+  .hero .lede{color:var(--hero-muted);max-width:36em;margin-top:18px;font-size:1.05rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:11px;
+    font-weight:700;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer;
+    font-family:inherit;transition:transform .15s ease,background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-solid{background:#0b7a78;color:#fff}
+  .btn-solid:hover{background:#0d8f8c}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border-color:rgba(255,255,255,.4)}
+  .btn-ghost:hover{border-color:#fff}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--hero-muted);font-size:.95rem}
+  .hero-meta span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;
+    background:#7fd1cc;margin-right:9px;vertical-align:2px}
+
+  /* pipeline card */
+  .pipeline{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:var(--radius);padding:26px 26px 10px;backdrop-filter:blur(6px)}
+  .pipeline h2{font-size:.78rem;font-family:"IBM Plex Mono",monospace;letter-spacing:.13em;
+    text-transform:uppercase;color:#7fd1cc;font-weight:600;margin-bottom:20px}
+  .pipe-step{display:flex;gap:16px;position:relative;padding-bottom:22px}
+  .pipe-step:not(:last-child)::before{content:"";position:absolute;left:17px;top:38px;bottom:2px;
+    width:2px;background:linear-gradient(180deg,rgba(127,209,204,.65),rgba(127,209,204,.12))}
+  .pipe-num{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:rgba(127,209,204,.15);
+    border:1px solid rgba(127,209,204,.45);color:#a7e3df;display:flex;align-items:center;justify-content:center;
+    font-family:"IBM Plex Mono",monospace;font-size:.9rem;font-weight:600;z-index:1}
+  .pipe-step > span:last-child{display:block}
+  .pipe-step h3{font-size:1rem;font-weight:700;color:#fff}
+  .pipe-step p{color:var(--hero-muted);font-size:.9rem;line-height:1.5;margin-top:2px}
+
+  /* ---------- stats ---------- */
+  .stats{margin-top:-34px;position:relative;z-index:2}
+  .stats-grid{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+  .stat{padding:26px 24px}
+  .stat + .stat{border-left:1px solid var(--line)}
+  .stat b{display:block;font-size:2.1rem;font-weight:800;letter-spacing:-.03em;color:var(--navy);line-height:1}
+  @media (prefers-color-scheme: dark){ .stat b{color:var(--ink)} }
+  .stat b em{font-style:normal;color:var(--teal)}
+  .stat span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;line-height:1.45}
+
+  /* ---------- sections ---------- */
+  section{padding:72px 0 8px;scroll-margin-top:64px}
+  .sec-head{max-width:44em;margin-bottom:36px}
+  .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px}
+  .sec-head .kicker{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--teal);font-weight:600;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800}
+  .sec-head p{color:var(--ink-2);margin-top:14px;font-size:1.05rem}
+
+  .about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:44px;align-items:start}
+  .about-grid .body p + p{margin-top:16px}
+  .about-grid .body p{color:var(--ink-2)}
+  .about-grid .body strong{color:var(--ink)}
+  .fact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:8px 24px}
+  .fact{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line)}
+  .fact:last-child{border-bottom:none}
+  .fact dt{color:var(--muted);font-size:.9rem;font-weight:600;flex:0 0 auto}
+  .fact dd{margin:0;text-align:right;font-weight:600;font-size:.95rem}
+
+  /* capabilities */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cap{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .cap .icon{width:44px;height:44px;border-radius:12px;background:var(--teal-soft);color:var(--teal);
+    display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+  .cap h3{font-size:1.1rem;font-weight:700;margin-bottom:10px}
+  .cap p{color:var(--ink-2);font-size:.95rem}
+  .cap ul{margin:14px 0 0;padding:0;list-style:none}
+  .cap li{font-size:.9rem;color:var(--muted);padding:5px 0 5px 20px;position:relative}
+  .cap li::before{content:"";position:absolute;left:2px;top:13px;width:7px;height:7px;border-radius:2px;background:var(--teal);opacity:.65}
+
+  /* skills */
+  .skill-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skill-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .skill-group h3{font-size:1.05rem;font-weight:700;display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .skill-group h3 .mono{color:var(--teal);font-size:.78rem;font-weight:600}
+  .skill-group > p{color:var(--muted);font-size:.95rem;margin-bottom:16px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);
+    padding:6px 13px;border-radius:999px;font-size:.9rem;font-weight:600}
+
+  /* experience */
+  .timeline{position:relative;margin-left:8px}
+  .timeline::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+  .job{position:relative;padding:0 0 40px 44px}
+  .job:last-child{padding-bottom:6px}
+  .job::before{content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;
+    background:var(--bg);border:3px solid var(--teal)}
+  .job .when{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--teal);font-weight:600;letter-spacing:.04em}
+  .job h3{font-size:1.35rem;font-weight:800;margin-top:6px}
+  .job .org{color:var(--ink-2);font-weight:600;margin-top:3px}
+  .job .summary{color:var(--ink-2);margin-top:12px;max-width:52em}
+  .job ul{margin:16px 0 0;padding:0;list-style:none;max-width:54em}
+  .job li{padding:6px 0 6px 24px;position:relative;color:var(--ink-2);font-size:.95rem}
+  .job li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:2px;background:var(--teal)}
+  .job li strong{color:var(--ink)}
+  .job .stack{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+  .job .stack span{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--ink-2);
+    border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:4px 10px}
+
+  /* achievements */
+  .ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .ach{border-radius:var(--radius);padding:28px;background:var(--navy);color:#eaf2f9;position:relative;overflow:hidden}
+  .ach::after{content:"";position:absolute;right:-34px;bottom:-34px;width:120px;height:120px;border-radius:50%;
+    border:22px solid rgba(127,209,204,.14)}
+  .ach b{display:block;font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:#fff}
+  .ach h3{font-size:1.05rem;font-weight:700;margin:14px 0 8px;color:#fff;position:relative;z-index:1}
+  .ach p{color:#b9cbdc;font-size:.95rem;position:relative;z-index:1}
+
+  /* clickable publication titles */
+  .pub h4 a{color:inherit;text-decoration:underline;text-decoration-color:var(--teal);
+    text-decoration-thickness:2px;text-underline-offset:4px}
+  .pub h4 a:hover{color:var(--teal)}
+  .pub h4 a .ext{color:var(--teal);font-size:.82em;white-space:nowrap}
+  .proj-note{margin-top:20px;color:var(--muted);font-size:.95rem}
+
+  /* publications + education */
+  .two-col{display:grid;grid-template-columns:1.35fr 1fr;gap:44px;align-items:start}
+  .pub{padding:20px 0;border-bottom:1px solid var(--line);display:flex;gap:18px}
+  .pub:first-of-type{padding-top:4px}
+  .pub .n{font-family:"IBM Plex Mono",monospace;color:var(--teal);font-weight:600;font-size:.9rem;padding-top:3px}
+  .pub-head{font-size:1.1rem;font-weight:800;margin-bottom:8px}
+  .pub-intro{color:var(--muted);font-size:.95rem;margin-bottom:14px}
+  .pub h4{font-size:1.05rem;font-weight:700;line-height:1.4}
+  .pub .journal{color:var(--muted);font-weight:600}
+  .pub p{color:var(--muted);font-size:.95rem;margin-top:4px}
+  .edu{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .edu + .edu{margin-top:18px}
+  .edu .when{font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--teal);font-weight:600}
+  .edu h3{font-size:1.1rem;font-weight:700;margin-top:8px;line-height:1.35}
+  .edu p{color:var(--ink-2);font-size:.95rem;margin-top:6px}
+
+  /* direction */
+  .direction{background:var(--teal-soft);border:1px solid var(--line);border-radius:var(--radius);
+    padding:38px;display:grid;grid-template-columns:1.4fr 1fr;gap:36px;align-items:center}
+  .direction h2{font-size:clamp(1.5rem,3.4vw,2rem);font-weight:800}
+  .direction p{color:var(--ink-2);margin-top:14px}
+  .direction ul{margin:0;padding:0;list-style:none}
+  .direction li{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+    padding:14px 18px;margin-bottom:10px;font-weight:600;font-size:.95rem}
+  .direction li:last-child{margin-bottom:0}
+  .direction li span{display:block;color:var(--muted);font-weight:400;font-size:.9rem;margin-top:2px}
+
+  #contact{padding-top:0}
+  /* contact */
+  .contact{background:linear-gradient(150deg,#0a2240,#0e3a5c);color:var(--hero-ink);
+    border-radius:24px;padding:52px;margin:72px 0 0;position:relative;overflow:hidden}
+  .contact::before{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 72px)}
+  .contact > *{position:relative}
+  .contact h2{font-size:clamp(1.8rem,4.4vw,2.6rem);font-weight:800;max-width:16em}
+  .contact p{color:var(--hero-muted);margin-top:16px;max-width:40em}
+  .contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .copy-note{margin-top:16px;font-size:.9rem;color:#7fd1cc;min-height:1.4em}
+  footer{padding:34px 0 44px;color:var(--muted);font-size:.9rem;
+    display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+  footer a{color:var(--ink-2);font-weight:600;text-decoration:none;padding:6px 0;display:inline-block}
+
+
+  /* ---------- project summaries (integrated) ---------- */
+  .dash-tabs{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:18px}
+  .dash-tab{font-family:inherit;text-align:left;min-height:52px;padding:10px 18px;border-radius:13px;
+    border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;
+    transition:border-color .15s ease,background .15s ease}
+  .dash-tab b{display:block;font-size:.95rem;line-height:1.25}
+  .dash-tab span{display:block;font-size:.78rem;color:var(--muted);font-weight:600;margin-top:2px}
+  .dash-tab:hover{border-color:var(--teal)}
+  .dash-tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  .dash-tab[aria-selected="true"] span{color:#a7e3df}
+  .dash-panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    overflow:hidden;box-shadow:var(--shadow)}
+  .dash-panel[hidden]{display:none}
+  .dash-head{background:linear-gradient(140deg,#0a2240,#0e3a5c);color:var(--hero-ink);padding:30px 32px 26px}
+  .dash-head .cat{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.12em;
+    text-transform:uppercase;color:#7fd1cc;font-weight:600;margin-bottom:10px}
+  .dash-head h3{font-size:clamp(1.4rem,3.4vw,1.9rem);font-weight:800}
+  .dash-head p{color:var(--hero-muted);margin-top:10px;max-width:52em;font-size:.95rem}
+  .dash-head .repo-link{display:inline-flex;align-items:center;gap:7px;margin-top:16px;min-height:42px;
+    padding:8px 16px;border:1px solid rgba(255,255,255,.45);border-radius:10px;color:#fff;
+    font-weight:700;font-size:.9rem;text-decoration:none}
+  .dash-head .repo-link:hover{border-color:#fff;background:rgba(255,255,255,.08)}
+  .dash-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .dash-links .repo-link{margin-top:0}
+  .dash-links .repo-link.primary{background:#0b7a78;border-color:#0b7a78}
+  .dash-links .repo-link.primary:hover{background:#0d8f8c;border-color:#0d8f8c}
+  .dash-body{padding:28px 32px 32px}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:8px}
+  .kpi{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+  .kpi b{display:block;font-size:1.75rem;font-weight:800;letter-spacing:-.02em;color:var(--navy);line-height:1.05}
+  @media (prefers-color-scheme: dark){ .kpi b{color:var(--ink)} }
+  .kpi span{display:block;margin-top:7px;color:var(--muted);font-size:.9rem;line-height:1.45}
+  .dash-body h4{font-size:1.1rem;font-weight:800;margin:30px 0 6px;letter-spacing:-.01em}
+  .dash-body h4:first-child{margin-top:0}
+  .dash-sub{color:var(--muted);font-size:.95rem;margin-bottom:14px;max-width:52em}
+  .dash-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+  .dash-cols p{color:var(--ink-2);font-size:.95rem}
+  .dash-cols p + p{margin-top:10px}
+  .seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface-2);border:1px solid var(--line);
+    border-radius:11px;padding:4px;margin-bottom:18px}
+  .seg button{font-family:inherit;font-weight:700;font-size:.9rem;min-height:42px;padding:8px 16px;
+    border:none;border-radius:8px;background:transparent;color:var(--ink-2);cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .seg button[aria-pressed="true"]{background:var(--teal);color:#06201f} }
+  .chart{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--bg)}
+  .bar-row{display:grid;grid-template-columns:170px 1fr 86px;gap:12px;align-items:center;margin:9px 0;font-size:.95rem}
+  .bar-row .bl{font-weight:600;color:var(--ink-2)}
+  .bar-row .bv{font-weight:800;text-align:right;font-variant-numeric:tabular-nums}
+  .track{background:var(--surface-2);border-radius:6px;height:18px;overflow:hidden}
+  .fill{background:linear-gradient(90deg,var(--teal),#35a5a1);height:100%;border-radius:6px;width:0;
+    transition:width .35s ease}
+  .chart-note{color:var(--muted);font-size:.9rem;margin-top:14px;line-height:1.55}
+  .pipe-flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .stage-btn{font-family:inherit;font-weight:700;font-size:.9rem;min-height:44px;padding:9px 16px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--teal-soft);color:var(--ink);cursor:pointer}
+  .stage-btn:hover{border-color:var(--teal)}
+  .stage-btn[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .stage-btn[aria-pressed="true"]{color:#06201f} }
+  .pipe-arrow{color:var(--teal);font-weight:800}
+  .stage-detail{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--bg)}
+  .stage-detail h5{font-size:.95rem;font-weight:800;margin:0 0 5px}
+  .stage-detail p{color:var(--ink-2);font-size:.95rem}
+  .table-wrap{overflow-x:auto}
+  .model-table{width:100%;border-collapse:collapse;font-size:.95rem}
+  .model-table th,.model-table td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  .model-table th{font-family:"IBM Plex Mono",monospace;font-size:.78rem;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);font-weight:600}
+  .model-table td{color:var(--ink-2)}
+  .model-table td:first-child{font-weight:700;color:var(--ink)}
+  .word-cloud{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+  .word-cloud span{background:var(--teal-soft);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-weight:700;font-size:.95rem}
+  .word-cloud.neg span{background:var(--surface-2)}
+  .theme-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .theme-chip{font-family:inherit;font-weight:700;font-size:.9rem;min-height:42px;padding:8px 16px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+  .theme-chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .theme-chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#06201f} }
+  .table-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .table-card{border:1px solid var(--line);border-radius:13px;padding:16px;background:var(--bg);
+    transition:opacity .25s ease,box-shadow .25s ease}
+  .table-card b{display:block;font-size:.95rem;line-height:1.3}
+  .table-card span{display:block;color:var(--muted);font-size:.9rem;margin-top:5px;line-height:1.45}
+  .table-grid[data-theme] .table-card:not(.theme-match){opacity:.32}
+  .table-grid[data-theme] .table-card.theme-match{box-shadow:inset 0 0 0 2px var(--teal)}
+  .scope-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+  .scope-card{border:1px solid var(--line);border-radius:14px;padding:19px 21px;background:var(--bg)}
+  .scope-card h5{font-size:.95rem;font-weight:800;margin:0 0 7px}
+  .scope-card p{color:var(--ink-2);font-size:.95rem;line-height:1.6}
+  .findings{margin:6px 0 0;padding:0;list-style:none}
+  .findings li{padding:7px 0 7px 24px;position:relative;color:var(--ink-2);font-size:.95rem}
+  .findings li::before{content:"";position:absolute;left:4px;top:16px;width:8px;height:2px;background:var(--teal)}
+  .findings li strong{color:var(--ink)}
+  @media (max-width:920px){ .scope-grid{grid-template-columns:1fr} }
+  @media (max-width:920px){
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .dash-cols{grid-template-columns:1fr}
+    .table-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (max-width:600px){
+    .dash-head{padding:24px 20px 22px}
+    .dash-body{padding:22px 18px 26px}
+    .bar-row{grid-template-columns:1fr 76px;grid-template-rows:auto auto;row-gap:4px}
+    .bar-row .track{grid-column:1 / -1;order:3}
+    .table-grid{grid-template-columns:1fr}
+    .model-table th:nth-child(3),.model-table td:nth-child(3){display:none}
+    .dash-tab{flex:1 1 100%}
+    .seg{display:flex}
+    .seg button{flex:1 1 auto}
+  }
+  @media print{ .dash-panel[hidden]{display:block} .dash-tabs,.seg,.theme-chips{display:none!important} }
+
+  /* ---------- focus finder (interactive) ---------- */
+  .focus-card{margin-top:26px;background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow)}
+  .focus-card h2{font-size:1.1rem;font-weight:800}
+  .focus-card p{color:var(--ink-2);font-size:.95rem;margin-top:6px;max-width:46em}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+  .chip{font-family:inherit;font-size:.95rem;font-weight:700;min-height:44px;padding:10px 18px;
+    border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);
+    color:var(--ink);cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+  .chip:hover{border-color:var(--teal);color:var(--teal)}
+  .chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+  @media (prefers-color-scheme: dark){ .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#06201f} }
+  .focus-status{margin-top:14px;font-size:.95rem;color:var(--teal);font-weight:600;min-height:1.4em}
+  [data-focus]{transition:opacity .25s ease,box-shadow .25s ease}
+  body[data-active-focus] [data-focus]:not(.focus-match){opacity:.36}
+  body[data-active-focus] .focus-match{box-shadow:inset 0 0 0 2px var(--teal)}
+  body[data-active-focus] li.focus-match{box-shadow:none;background:var(--teal-soft);border-radius:9px}
+  .focus-pill{position:fixed;right:16px;z-index:60;display:none;align-items:center;gap:10px;
+    background:var(--navy);color:#fff;border-radius:999px;padding:9px 10px 9px 18px;
+    font-size:.9rem;font-weight:600;box-shadow:0 12px 30px rgba(13,42,74,.35);
+    bottom:calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .focus-pill.show{display:flex}
+  .focus-pill button{font-family:inherit;font-weight:700;font-size:.9rem;min-height:38px;
+    padding:7px 14px;border-radius:999px;border:none;background:#0b7a78;color:#fff;cursor:pointer}
+
+  /* ---------- how I work steps (interactive) ---------- */
+  button.pipe-step{width:100%;text-align:left;background:transparent;border:none;cursor:pointer;
+    font-family:inherit;color:inherit;border-radius:12px;padding-left:10px;padding-right:10px;
+    margin-left:-10px;margin-right:-10px}
+  button.pipe-step:not(:last-child)::before{left:27px;top:40px}
+  button.pipe-step:hover{background:rgba(127,209,204,.08)}
+  button.pipe-step[aria-pressed="true"]{background:rgba(127,209,204,.14)}
+  button.pipe-step[aria-pressed="true"] .pipe-num{background:#0b7a78;color:#fff;border-color:#0b7a78}
+  .pipe-detail{background:rgba(127,209,204,.10);border:1px solid rgba(127,209,204,.35);
+    border-radius:12px;padding:16px 18px;margin:2px 0 20px}
+  .pipe-detail h3{font-size:.95rem;font-weight:700;color:#fff;margin-bottom:5px}
+  .pipe-detail p{color:var(--hero-muted);font-size:.95rem;line-height:1.55}
+  .pipe-note{color:var(--hero-muted);font-size:.9rem;line-height:1.55;padding-bottom:20px}
+
+  /* Content is always visible; reveal classes are kept as hooks only so
+     nothing depends on scroll position or JavaScript to be readable. */
+  .reveal{opacity:1}
+
+  @media (max-width:920px){
+    .hero-in{grid-template-columns:1fr;gap:38px;padding-top:48px;padding-bottom:54px}
+    .cap-grid,.ach-grid{grid-template-columns:repeat(2,1fr)}
+    .about-grid,.two-col,.direction{grid-template-columns:1fr}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:none}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  }
+  @media (max-width:600px){
+    body{font-size:16px}
+    section{padding-top:54px}
+    .cap-grid,.ach-grid,.skill-groups{grid-template-columns:1fr}
+    .contact{padding:34px 24px}
+    .direction{padding:28px 22px}
+    .job{padding-left:36px}
+    .nav-cta{display:none!important}
+    nav{position:static}
+    .nav-in{flex-wrap:wrap;overflow-x:visible;justify-content:center;padding:4px 10px}
+    .nav-in a{padding:10px 9px;font-size:.9rem;min-height:40px}
+  }
+  @media print{
+    nav,.hero-actions,.contact-actions,.copy-note,.focus-card,.focus-pill{display:none!important}
+    body[data-active-focus] [data-focus]{opacity:1!important;box-shadow:none!important}
+    body{background:#fff}
+    .hero,.contact,.ach{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    section{padding-top:36px}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Page sections">
+  <div class="nav-in">
+    <a href="#about">About</a>
+    <a href="#capabilities">What I can do</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#publications">Publications</a>
+    <a href="#contact" class="nav-cta">Get in touch</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Singapore · Senior Data Analyst</p>
+      <h1>Michael Wong<br>Wai Kit</h1>
+      <p class="role">Business Intelligence · ETL Development · Analytics Delivery</p>
+      <p class="lede">Singapore-based analytics professional progressing towards data analytics
+        leadership — combining hands-on technical delivery with mentoring, stakeholder partnership
+        and end-to-end ownership. I turn complex operational and clinical data into trusted
+        reporting, from requirements and database design through ETL, testing and production.</p>
+      <div class="hero-actions">
+        <a class="btn btn-solid" href="mailto:michael.wongwk@outlook.com">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/michaelwongwk/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Michaelwwk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <div class="hero-meta">
+        <span>Singaporean, based in Singapore</span>
+        <span>English &amp; Mandarin — fluent</span>
+        <span>MTech, NUS</span>
+      </div>
+    </div>
+    <div class="pipeline" aria-label="How I work, end to end">
+      <h2>How I work — tap a step</h2>
+      <button type="button" class="pipe-step" data-step="clarify" aria-pressed="true"><span class="pipe-num">1</span><span>
+        <h3>Clarify</h3><p>Decision, requirements and business logic first.</p></span></button>
+      <button type="button" class="pipe-step" data-step="model" aria-pressed="false"><span class="pipe-num">2</span><span>
+        <h3>Model &amp; build</h3><p>Data model and ETL, definitions documented.</p></span></button>
+      <button type="button" class="pipe-step" data-step="test" aria-pressed="false"><span class="pipe-num">3</span><span>
+        <h3>Test &amp; release</h3><p>Through SIT, UAT and PROD.</p></span></button>
+      <button type="button" class="pipe-step" data-step="support" aria-pressed="false"><span class="pipe-num">4</span><span>
+        <h3>Support &amp; improve</h3><p>Reliable jobs, SLA fixes, mentoring others.</p></span></button>
+      <div class="pipe-detail" aria-live="polite">
+        <h3 id="pipeDetailTitle">Clarify — in practice</h3>
+        <p id="pipeDetailText">Gathering requirements with ICA business users so every number has agreed
+          business logic behind it, and partnering with clinicians across five specialties at
+          SingHealth to frame the decision before touching the data.</p>
+      </div>
+      <p class="pipe-note">I own solutions end to end, or partner with data engineers, DBAs,
+        UI/UX and clinical/business stakeholders — whichever gets the right answer shipped.</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap stats">
+  <div class="stats-grid">
+    <div class="stat"><b>6<em>+</em></b><span>Years in public-sector, consulting &amp; healthcare analytics</span></div>
+    <div class="stat"><b>40</b><span>Tableau dashboards — business logic developed in a 7-person delivery team</span></div>
+    <div class="stat"><b>Millions</b><span>of records in the datasets behind production reporting</span></div>
+    <div class="stat"><b>4</b><span>Co-authored peer-reviewed medical research papers</span></div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="focus-card" aria-label="Highlight evidence by hiring focus">
+    <h2>Exploring for a particular role?</h2>
+    <p>Pick a focus and the most relevant evidence — capabilities, skills, experience, achievements and
+      projects — is highlighted as you scroll. Nothing is hidden; the rest simply fades back.</p>
+    <div class="chips" role="group" aria-label="Choose a focus">
+      <button type="button" class="chip" data-focus-choice="all" aria-pressed="true">Everything</button>
+      <button type="button" class="chip" data-focus-choice="bi" aria-pressed="false">BI &amp; dashboards</button>
+      <button type="button" class="chip" data-focus-choice="etl" aria-pressed="false">ETL &amp; data engineering</button>
+      <button type="button" class="chip" data-focus-choice="analytics" aria-pressed="false">Analytics &amp; statistics</button>
+      <button type="button" class="chip" data-focus-choice="leadership" aria-pressed="false">Leadership &amp; delivery</button>
+    </div>
+    <p class="focus-status" id="focusStatus" role="status" aria-live="polite">Showing everything.</p>
+  </div>
+</div>
+<div class="focus-pill" id="focusPill">
+  <span id="focusPillLabel">Focus on</span>
+  <button type="button" id="focusClear">Show everything</button>
+</div>
+
+<main class="wrap">
+
+  <section id="about">
+    <div class="sec-head reveal">
+      <p class="kicker">About</p>
+      <h2>An analyst who owns the whole pipeline</h2>
+    </div>
+    <div class="about-grid">
+      <div class="body reveal">
+        <p>I'm a <strong>Senior Data Analyst at DXC Technology</strong> with over six years'
+          experience across public-sector, IT consulting and healthcare analytics — currently
+          delivering for Singapore public-sector clients: two engagements with the Immigration
+          &amp; Checkpoints Authority (ICA) and one with the Defence Science and Technology Agency
+          (DSTA). I turn complex operational and clinical data into trusted reporting: gathering
+          requirements, designing databases, building ETL transformations, developing dashboards,
+          and taking solutions through testing to production.</p>
+        <p>Before consulting, I worked in <strong>healthcare analytics</strong> at SingHealth
+          Headquarters, partnering with clinicians across five specialties to evaluate innovation
+          projects for prioritisation and scaling, and as a <strong>research assistant at NUS</strong>,
+          where my statistical modelling contributed to four peer-reviewed publications. That
+          research grounding still shapes how I work: define the question precisely, validate the
+          method, and document everything so others can trust — and reproduce — the result.</p>
+        <p>Alongside delivery, I <strong>mentor junior analysts</strong> in dashboarding, ETL and
+          database development, and I'm deliberately growing towards <strong>data analytics
+          leadership</strong> — the middle ground between deep technical work and team management,
+          where I can set direction, raise quality and still lead by example.</p>
+      </div>
+      <dl class="fact-card reveal">
+        <div class="fact"><dt>Current role</dt><dd>Senior Analyst (Data Analytics), DXC Technology</dd></div>
+        <div class="fact"><dt>Since</dt><dd>July 2022</dd></div>
+        <div class="fact"><dt>Sectors</dt><dd>Public sector · IT consulting · Healthcare</dd></div>
+        <div class="fact"><dt>Education</dt><dd>MTech Enterprise Business Analytics, NUS</dd></div>
+        <div class="fact"><dt>Languages</dt><dd>English &amp; Mandarin (fluent)</dd></div>
+        <div class="fact"><dt>Location</dt><dd>Singapore</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="capabilities">
+    <div class="sec-head reveal">
+      <p class="kicker">What I can do</p>
+      <h2>Capabilities my employer can use</h2>
+      <p>Each of these is grounded in production delivery.</p>
+    </div>
+    <div class="cap-grid">
+      <article class="cap reveal" data-focus="bi">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>Business intelligence &amp; dashboards</h3>
+        <p>Design and build dashboards people actually use, with governed data sources behind them.</p>
+        <ul>
+          <li>Business logic for 40 Tableau dashboards</li>
+          <li>Tableau Desktop &amp; Server, Qlik Sense, Power BI</li>
+          <li>Hyper extracts and live connectivity</li>
+          <li>Guidance on dashboard revisions &amp; improvements</li>
+        </ul>
+      </article>
+      <article class="cap reveal" data-focus="etl">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h7M4 12h10M4 18h13"/><path d="m17 4 3 2-3 2M20 10l3 2-3 2"/></svg></div>
+        <h3>ETL &amp; data pipelines</h3>
+        <p>Translate business logic into reliable reporting data, at million-record scale.</p>
+        <ul>
+          <li>Post-ingestion ETL transformations</li>
+          <li>Stored procedures &amp; batch execution scripts</li>
+          <li>Production job scheduling with DBAs</li>
+          <li>Script optimisation with data engineers</li>
+        </ul>
+      </article>
+      <article class="cap reveal" data-focus="etl">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+        <h3>Database &amp; dimensional modelling</h3>
+        <p>Structures that make reporting fast, consistent and maintainable.</p>
+        <ul>
+          <li>Table &amp; view design (Oracle, Azure SQL, MySQL, SQLite)</li>
+          <li>Star and snowflake schemas</li>
+          <li>Data dictionaries &amp; technical documentation</li>
+        </ul>
+      </article>
+      <article class="cap reveal" data-focus="analytics">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17c4-1 5-9 9-9 3 0 4 4 9 3"/><path d="M3 21h18"/></svg></div>
+        <h3>Statistical &amp; predictive analysis</h3>
+        <p>Evidence-based analysis, from clinical research to cost-effectiveness evaluation.</p>
+        <ul>
+          <li>Generalised linear models, decision trees</li>
+          <li>ROC curve analysis &amp; hypothesis testing</li>
+          <li>Cost evaluation &amp; cost-effectiveness analysis</li>
+          <li>Exploratory, cross-sectional &amp; longitudinal studies</li>
+        </ul>
+      </article>
+      <article class="cap reveal" data-focus="leadership">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4 4L19 7"/></svg></div>
+        <h3>Delivery, testing &amp; production support</h3>
+        <p>Carrying analytics from first requirement to a supported production system.</p>
+        <ul>
+          <li>Requirements gathering with business users</li>
+          <li>Development → SIT → UAT → PROD</li>
+          <li>Troubleshooting, bug fixes &amp; SLA ticket resolution</li>
+          <li>Agile delivery practices</li>
+        </ul>
+      </article>
+      <article class="cap reveal" data-focus="leadership bi">
+        <div class="icon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><path d="M16 5.5a3.5 3.5 0 0 1 0 6.4M18.5 15.4c1.7.7 2.7 2.2 3.1 4.6"/></svg></div>
+        <h3>Mentoring &amp; automation</h3>
+        <p>Raising the team around me, and removing repetitive manual work.</p>
+        <ul>
+          <li>Mentored 3 analysts in Tableau Desktop &amp; Server</li>
+          <li>Technical supervision on ETL &amp; database work</li>
+          <li>Automated PDF reporting with Python — dynamic text &amp; visualisations</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal">
+      <p class="kicker">Skill sets</p>
+      <h2>The full toolkit</h2>
+      <p>All skill sets listed are used in my delivery, research or portfolio work.</p>
+    </div>
+    <div class="skill-groups">
+      <div class="skill-group reveal" data-focus="etl analytics">
+        <h3><span class="mono">01</span> Programming &amp; databases</h3>
+        <p>Querying, transforming and automating data.</p>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span>
+          <span class="tag">Oracle</span><span class="tag">Azure SQL</span>
+          <span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">R</span>
+          <span class="tag">Stored procedures</span><span class="tag">Batch scripts</span>
+          <span class="tag">Tables &amp; views</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" data-focus="bi">
+        <h3><span class="mono">02</span> Business intelligence</h3>
+        <p>Three BI platforms in production use across public-sector projects.</p>
+        <div class="tags">
+          <span class="tag">Tableau Desktop</span><span class="tag">Tableau Server</span>
+          <span class="tag">Qlik Sense</span><span class="tag">Power BI</span>
+          <span class="tag">Hyper extracts</span><span class="tag">Live connectivity</span>
+          <span class="tag">Dashboard design</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" data-focus="etl">
+        <h3><span class="mono">03</span> Data engineering</h3>
+        <p>From raw ingestion to a governed, documented reporting layer.</p>
+        <div class="tags">
+          <span class="tag">ETL transformation</span><span class="tag">Dimensional modelling</span>
+          <span class="tag">Star schema</span><span class="tag">Snowflake schema</span>
+          <span class="tag">Database design</span><span class="tag">Data dictionaries</span>
+          <span class="tag">Technical documentation</span><span class="tag">Job scheduling</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" data-focus="analytics">
+        <h3><span class="mono">04</span> Analytics</h3>
+        <p>Statistical rigour from clinical research, applied to business questions.</p>
+        <div class="tags">
+          <span class="tag">Statistical analysis</span>
+          <span class="tag">Generalised linear models</span><span class="tag">Decision trees</span>
+          <span class="tag">ROC analysis</span><span class="tag">Hypothesis testing</span>
+          <span class="tag">Cost-effectiveness analysis</span><span class="tag">NLP</span>
+          <span class="tag">Big data analytics</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" data-focus="leadership">
+        <h3><span class="mono">05</span> Delivery &amp; leadership</h3>
+        <p>How work gets delivered across environments.</p>
+        <div class="tags">
+          <span class="tag">Requirements gathering</span><span class="tag">SIT / UAT / PROD</span>
+          <span class="tag">Production deployment</span><span class="tag">SLA support</span>
+          <span class="tag">Agile delivery</span><span class="tag">Mentoring</span>
+          <span class="tag">Stakeholder partnership</span>
+        </div>
+      </div>
+      <div class="skill-group reveal" data-focus="bi etl analytics leadership">
+        <h3><span class="mono">06</span> Tools &amp; languages</h3>
+        <p>Day-to-day tooling, plus fluent communication in two languages.</p>
+        <div class="tags">
+          <span class="tag">SPSS</span><span class="tag">Excel</span><span class="tag">PowerPoint</span>
+          <span class="tag">GitHub</span><span class="tag">Jira</span>
+          <span class="tag">English — fluent</span><span class="tag">Mandarin — fluent</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="sec-head reveal">
+      <p class="kicker">Experience</p>
+      <h2>Where I've delivered</h2>
+    </div>
+    <div class="timeline">
+
+      <article class="job reveal">
+        <p class="when">JULY 2022 — PRESENT</p>
+        <h3>Senior Analyst (Data Analytics)</h3>
+        <p class="org">DXC Technology · Analytics Delivery, Singapore</p>
+        <p class="summary">Analytics delivery for three public-sector projects: two ICA engagements
+          (Python, SQL, Tableau) and one DSTA engagement (Python, Qlik Sense).</p>
+        <ul>
+          <li data-focus="leadership"><strong>End-to-end ownership:</strong> drove analytics delivery
+            for a large-scale ICA project from requirements and development through SIT, UAT and PROD, troubleshooting and fixing issues across the lifecycle.</li>
+          <li data-focus="bi"><strong>BI at scale:</strong> directly involved in business logic for
+            40 Tableau dashboards within a seven-person analytics delivery team; created Tableau Hyper extract and live
+            data sources and guided dashboard improvements.</li>
+          <li data-focus="etl"><strong>Data foundations:</strong> designed tables and views and built
+            post-ingestion ETL pipelines translating business logic into reporting data across
+            datasets of millions of records.</li>
+          <li data-focus="etl leadership"><strong>Production reliability:</strong> developed stored
+            procedures and batch execution scripts, defined schedules, and coordinated with the
+            database administrator on production job scheduling.</li>
+          <li data-focus="leadership etl"><strong>Governance:</strong> created data dictionaries and
+            technical documentation for database structures, reporting fields, business logic and
+            ETL transformations.</li>
+          <li data-focus="leadership"><strong>People leadership:</strong> mentored three analysts from
+            UI/UX backgrounds in Tableau Desktop/Server and supervised a junior analyst on ETL and
+            database development.</li>
+          <li data-focus="bi etl leadership"><strong>Broader delivery &amp; support:</strong> supported
+            three public-sector projects (two ICA, one DSTA); built Qlik Sense dashboards and
+            dimensional models; automated PDF reporting in Python; co-developed a Power BI resource
+            allocation tool; resolved defects within SLAs.</li>
+        </ul>
+        <div class="stack"><span>Python</span><span>SQL · Oracle · Azure SQL</span><span>Tableau</span><span>Qlik Sense</span><span>Power BI</span><span>ETL</span><span>SIT / UAT / PROD</span></div>
+      </article>
+
+      <article class="job reveal">
+        <p class="when">OCTOBER 2021 — JUNE 2022</p>
+        <h3>Data Analyst</h3>
+        <p class="org">SingHealth Headquarters · Impact Assessment Unit, Office for Service Transformation</p>
+        <p class="summary">Evaluating healthcare innovation and transformation projects so leadership
+          could prioritise and scale what works.</p>
+        <ul>
+          <li data-focus="leadership analytics"><strong>Clinical partnership:</strong> partnered with
+            clinicians across ophthalmology, respiratory medicine, neurology, radiology and oncology
+            to assess healthcare innovation and transformation projects.</li>
+          <li data-focus="analytics etl"><strong>Data extraction &amp; analysis:</strong> extracted
+            clinical information from electronic health records and transformed data in R for impact
+            assessments supporting prioritisation and scaling decisions.</li>
+          <li data-focus="analytics bi"><strong>Decision modelling:</strong> built decision trees for
+            cost evaluation and cost-effectiveness analysis; presented findings through Tableau
+            dashboards.</li>
+        </ul>
+        <div class="stack"><span>R</span><span>Decision trees</span><span>Tableau</span><span>Cost-effectiveness</span></div>
+      </article>
+
+      <article class="job reveal">
+        <p class="when">JULY 2020 — SEPTEMBER 2021</p>
+        <h3>Research Assistant</h3>
+        <p class="org">National University of Singapore · Department of Medicine, Yong Loo Lin School of Medicine</p>
+        <p class="summary">Statistical analysis for clinical research on ageing, cognition and frailty —
+          contributing to four peer-reviewed publications.</p>
+        <ul>
+          <li data-focus="analytics"><strong>Statistical analysis:</strong> cleaned and merged clinical
+            and experimental datasets in SPSS; ran exploratory, cross-sectional and longitudinal
+            analyses, hypothesis testing and generalised linear modelling.</li>
+          <li data-focus="analytics"><strong>Tool validation:</strong> validated the Rapid Cognitive
+            Screening tool against the Montreal Cognitive Assessment using ROC curve analysis.</li>
+          <li data-focus="analytics"><strong>Publications:</strong> co-authored four peer-reviewed
+            publications, contributing statistical analysis, abstracts, methodology, results, tables,
+            charts and literature reviews.</li>
+        </ul>
+        <div class="stack"><span>SPSS</span><span>GLMs</span><span>ROC analysis</span><span>Clinical research</span></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="sec-head reveal">
+      <p class="kicker">Selected achievements</p>
+      <h2>Proof, in numbers</h2>
+    </div>
+    <div class="ach-grid">
+      <article class="ach reveal" data-focus="bi"><b>40</b><h3>Tableau dashboards</h3>
+        <p>Business logic developed as part of a seven-person analytics delivery team on a large-scale ICA project.</p></article>
+      <article class="ach reveal" data-focus="leadership"><b>3</b><h3>Public-sector projects</h3>
+        <p>Two ICA engagements and one DSTA engagement, delivered through SIT, UAT and PROD.</p></article>
+      <article class="ach reveal" data-focus="analytics"><b>4</b><h3>Peer-reviewed papers</h3>
+        <p>Co-authored publications in journals including <em>Frontiers in Endocrinology</em> and <em>Psychogeriatrics</em>.</p></article>
+      <article class="ach reveal" data-focus="leadership"><b>4</b><h3>Analysts mentored</h3>
+        <p>Three analysts coached in Tableau Desktop and Server, plus technical supervision of a junior analyst on ETL.</p></article>
+      <article class="ach reveal" data-focus="analytics leadership"><b>5</b><h3>Clinical specialties</h3>
+        <p>Partnered with clinicians across ophthalmology, respiratory medicine, neurology, radiology and oncology at SingHealth.</p></article>
+      <article class="ach reveal" data-focus="bi"><b>3</b><h3>BI platforms in production</h3>
+        <p>Tableau, Qlik Sense and Power BI — each used in public-sector or internal delivery work.</p></article>
+    </div>
+  </section>
+
+  <section id="portfolio">
+    <div class="sec-head reveal">
+      <p class="kicker">Portfolio</p>
+      <h2>Project summaries — explore them right here</h2>
+      <p>Five projects, opened up: the objective, the data, the pipeline, the models and what
+        came out of each. Pick a project to explore its summary right here on the page,
+        or open the project summary in your browser. Each project also links to its code repository.</p>
+    </div>
+
+    <div class="dash-tabs reveal" role="tablist" aria-label="Choose a project summary">
+      <button type="button" class="dash-tab" role="tab" id="tab-gaming" aria-controls="panel-gaming" aria-selected="true" data-dash-tab="gaming">
+        <b>Analysing the Gaming Industry</b><span>Predictive analytics · reviews &amp; sales</span></button>
+      <button type="button" class="dash-tab" role="tab" id="tab-dengue" aria-controls="panel-dengue" aria-selected="false" data-dash-tab="dengue">
+        <b>Dengue Cases Singapore</b><span>Power BI · geospatial visualisation</span></button>
+      <button type="button" class="dash-tab" role="tab" id="tab-appstore" aria-controls="panel-appstore" aria-selected="false" data-dash-tab="appstore">
+        <b>Mobile Application Analytics</b><span>Big data · app-store ingestion &amp; models</span></button>
+      <button type="button" class="dash-tab" role="tab" id="tab-ssic" aria-controls="panel-ssic" aria-selected="false" data-dash-tab="ssic">
+        <b>SSIC Synchronisation</b><span>NLP · industry-code verification</span></button>
+      <button type="button" class="dash-tab" role="tab" id="tab-ink" aria-controls="panel-ink" aria-selected="false" data-dash-tab="ink">
+        <b>InkSightAnalyzer</b><span>NLP · aspect-based sentiment</span></button>
+    </div>
+
+    <!-- ============ GAMING ============ -->
+    <article class="dash-panel reveal" id="panel-gaming" role="tabpanel" aria-labelledby="tab-gaming" data-focus="analytics">
+      <div class="dash-head">
+        <p class="cat">Predictive analytics · Team project of five · January 2024</p>
+        <h3>Analysing the Gaming Industry — “From Pixels to Profits”</h3>
+        <p>Which variables actually affect game sales? The project set out to identify revenue
+          drivers, build a sales-revenue prediction model, and text-mine player reviews for the
+          features players value and the improvements they want — evidence for better publishing
+          and development decisions.</p>
+        <div class="dash-links">
+          <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/analyzingGamingIndustry/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/Michaelwwk/analyzingGamingIndustry" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-grid">
+          <div class="kpi"><b>283,983</b><span>Metacritic user reviews analysed</span></div>
+          <div class="kpi"><b>8,896</b><span>Sales records, 2000–2020</span></div>
+          <div class="kpi"><b>826</b><span>Games in the joined modelling set</span></div>
+          <div class="kpi"><b>76.4%</b><span>Profit “hit” rate in that set</span></div>
+        </div>
+
+        <h4>Explore the results</h4>
+        <p class="dash-sub">Three views of the same project — switch between them:</p>
+        <div class="seg" role="group" aria-label="Gaming chart view">
+          <button type="button" data-chart="gaming" data-view="platform" aria-pressed="true">Hit rate by platform</button>
+          <button type="button" data-chart="gaming" data-view="scores" aria-pressed="false">How players score</button>
+          <button type="button" data-chart="gaming" data-view="models" aria-pressed="false">Model performance</button>
+        </div>
+        <div class="chart" id="gamingChart" aria-live="polite"></div>
+
+        <h4>Pipeline — tap a stage</h4>
+        <div class="pipe-flow" data-stages="gaming">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">Ingest</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">Clean &amp; harmonise</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">Join</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">Feature engineering</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">Regression → classification</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="5" aria-pressed="false">TF-IDF text mining</button>
+        </div>
+        <div class="stage-detail" id="gamingStage" aria-live="polite"></div>
+
+        <h4>Models tried, and what they taught us</h4>
+        <div class="table-wrap">
+        <table class="model-table">
+          <thead><tr><th>Approach</th><th>Result</th><th>Reading</th></tr></thead>
+          <tbody>
+            <tr><td>Log-sales linear regression (R, 7,222 titles)</td><td>R² 0.40–0.49</td>
+              <td>Publisher/developer was highly significant (p &lt; 2e-16), but too weak for point forecasts.</td></tr>
+            <tr><td>Sales-rate regression (Python)</td><td>R² ≈ 0 to negative</td>
+              <td>Point prediction essentially failed — the signal wasn't there.</td></tr>
+            <tr><td>Hit/miss classification — Logistic Regression</td><td>81% accuracy, AUC 0.84*</td>
+              <td>Best model. Reframing “how much?” as “hit or miss?” is what worked.</td></tr>
+            <tr><td>Random Forest / SVM / Neural Net</td><td>AUC 0.78 / 0.71 / 0.56*</td>
+              <td>Production cost was the top Random Forest feature (importance 0.27).</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="chart-note">*As presented in the project summary; notebook outputs differ slightly
+          (Logistic Regression 74% / AUC 0.80) — both are documented in the repository. Critic and
+          user scores were near-uncorrelated with global sales (r ≈ −0.01): lower production cost,
+          not higher scores, separated hits from misses.</p>
+
+        <div class="dash-cols">
+          <div>
+            <h4>What players praise</h4>
+            <p class="dash-sub">Top TF-IDF terms in high-score reviews:</p>
+            <div class="word-cloud"><span>story</span><span>graphic</span><span>gameplay</span><span>character</span><span>world</span><span>multiplayer</span><span>combat</span><span>music</span></div>
+          </div>
+          <div>
+            <h4>What players complain about</h4>
+            <p class="dash-sub">Top TF-IDF terms in low-score reviews:</p>
+            <div class="word-cloud neg"><span>money</span><span>graphic</span><span>story</span><span>bug</span><span>server</span><span>level</span><span>map</span></div>
+          </div>
+        </div>
+        <p class="chart-note">The same core attributes — story, graphics, gameplay, character —
+          drive both delight and disappointment. Monetisation (“money”), bugs and servers are where
+          goodwill is lost.</p>
+
+        <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; caveats</h5><p>The joined modelling set covers 826 of the 8,896 sales records (9.3%) — the share that could be matched to Metacritic information — and the hit/miss classes are imbalanced at 76% profit / 24% loss, so headline accuracy should be read against that base rate. Sales and production-cost units in the 2000–2020 file are undocumented in the repository, so those values are presented as dataset values rather than industry totals. Classification figures are as presented in the project summary; the notebooks record slightly different runs (logistic regression 74% accuracy, AUC 0.80), and both are retained in the repository for transparency.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>“From Pixels to Profits” was a five-person team project (January 2024) by Ang Mei Chi, Lew Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit and Ong Wee Yang. This repository is Michael's copy of the shared project materials — data, notebooks and the 52-slide project summary.</p></div></div>
+      </div>
+    </article>
+
+    <!-- ============ DENGUE ============ -->
+    <article class="dash-panel reveal" id="panel-dengue" role="tabpanel" aria-labelledby="tab-dengue" data-focus="bi" hidden>
+      <div class="dash-head">
+        <p class="cat">Data visualisation · Power BI</p>
+        <h3>Dengue Cases Singapore</h3>
+        <p>A Power BI exploration of dengue in Singapore that joins daily cases and deaths with
+          weather, population, planning areas and nearby landmarks — hawker centres, parks and
+          water bodies — so cases can be seen <em>where</em> they concentrate, and alongside
+          <em>what</em>.</p>
+        <div class="dash-links">
+          <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/dengueCasesSingapore/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/Michaelwwk/dengueCasesSingapore" target="_blank" rel="noopener">View the code &amp; data on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-grid">
+          <div class="kpi"><b>2013–2020</b><span>Power BI dashboard coverage</span></div>
+          <div class="kpi"><b>11</b><span>Cleaned tables in the data model</span></div>
+          <div class="kpi"><b>4</b><span>Pipeline stages, raw data → clustering</span></div>
+          <div class="kpi"><b>5 clusters</b><span>K-Means planning-area solution, silhouette 0.430</span></div>
+        </div>
+
+        <h4>What's in the model — pick a theme</h4>
+        <p class="dash-sub">The 11 cleaned tables, grouped by what they describe:</p>
+        <div class="theme-chips" role="group" aria-label="Highlight a data theme">
+          <button type="button" class="theme-chip" data-theme-choice="all" aria-pressed="true">All 11 tables</button>
+          <button type="button" class="theme-chip" data-theme-choice="cases" aria-pressed="false">Cases &amp; outcomes</button>
+          <button type="button" class="theme-chip" data-theme-choice="places" aria-pressed="false">Places &amp; landmarks</button>
+          <button type="button" class="theme-chip" data-theme-choice="context" aria-pressed="false">Weather &amp; population context</button>
+        </div>
+        <div class="table-grid" id="dengueTables">
+          <div class="table-card" data-theme="cases"><b>Daily dengue cases</b><span>Case records at daily grain</span></div>
+          <div class="table-card" data-theme="cases"><b>Dengue deaths</b><span>Mortality alongside cases</span></div>
+          <div class="table-card" data-theme="cases places"><b>Cases with landmarks</b><span>Cases joined to nearby landmarks</span></div>
+          <div class="table-card" data-theme="places"><b>Planning areas</b><span>Singapore planning-area geography</span></div>
+          <div class="table-card" data-theme="places"><b>Hawker centres</b><span>Food-centre locations</span></div>
+          <div class="table-card" data-theme="places"><b>Parks</b><span>Park locations</span></div>
+          <div class="table-card" data-theme="places"><b>Water bodies</b><span>Master Plan waterbody layer</span></div>
+          <div class="table-card" data-theme="context"><b>Monthly weather</b><span>Monthly weather series</span></div>
+          <div class="table-card" data-theme="context"><b>Yearly population</b><span>Population by year</span></div>
+          <div class="table-card" data-theme="context"><b>Greenhouse gas</b><span>Yearly emissions series</span></div>
+          <div class="table-card" data-theme="context"><b>Year dimension</b><span>Calendar dimension for the model</span></div>
+        </div>
+        <p class="chart-note" id="dengueThemeNote" aria-live="polite">Showing all 11 cleaned tables.</p>
+
+        <h4>Pipeline — tap a stage</h4>
+        <div class="pipe-flow" data-stages="dengue">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">1 · Raw sources</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">2 · Cleaned sources</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">3 · Exploratory &amp; formula</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">4 · Orange K-Means</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">Power BI dashboard</button>
+        </div>
+        <div class="stage-detail" id="dengueStage" aria-live="polite"></div>
+
+        <h4>Tools &amp; methods</h4>
+        <div class="table-wrap">
+        <table class="model-table">
+          <thead><tr><th>Tool</th><th>Role in the project</th><th>Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td>Power BI</td><td>“Dengue Project (2013–2020)” dashboard, with exported screenshots</td>
+              <td>The employer-facing visual story</td></tr>
+            <tr><td>Python</td><td>Cleaning notebooks; scripts to append planning areas and fetch Singapore weather data</td>
+              <td>Repeatable preparation, not manual edits</td></tr>
+            <tr><td>Excel</td><td>Coordinate-distance workbooks: case-to-case, and case-to-water-body / parks / hawker centres</td>
+              <td>Geospatial proximity analysis</td></tr>
+            <tr><td>Orange Data Mining</td><td>K-Means clustering of planning areas</td>
+              <td>Grouping areas with similar profiles</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h4>Key findings</h4>
+        <ul class="findings"><li><strong>Seasonality:</strong> cases peak in <strong>Q3</strong>, consistent with warmer, more humid June–October conditions — prevention effort is best concentrated in that window.</li><li><strong>Serotype shift, 2014–2020:</strong> DEN-3 rose from 3% to 36% of cases and DEN-4 from 0.2% to 12%, with limited population immunity helping drive the 2019–2020 rise. NEA's Wolbachia-Aedes suppression programme (from 2016) had helped contain outbreaks until 2019.</li><li><strong>Five planning-area clusters:</strong> K-Means (silhouette 0.430) grouped areas from large nature reserves to dense residential districts with many amenities — the latter, such as Bedok and Serangoon, warrant frequent Gravitrap/Wolbachia intervention.</li><li><strong>What drives cases:</strong> population density strongly influences case counts, and among dense areas the prevalence of parks and hawker centres makes a further significant difference. Weather and greenhouse-gas series showed poor correlation with cases.</li><li><strong>Integration:</strong> source tables shared no common identifier, so custom Python scripts parsed addresses and coordinates into a common planning-area key — 273,498 integrated rows — before OLAP dimensional modelling, following the CRISP-DM methodology.</li></ul>
+        <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; governance</h5><p>The analysis covers 2013–2020 cases at planning-area granularity; correlations are ecological, so they identify where to focus vector control rather than proving individual-level causes. The design also addressed responsible use of address-level data: anonymisation, role-based access, data lineage, and compliance with Singapore's PDPA.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>A team project delivered January–April 2023. This repository is Michael Wong Wai Kit's copy of the shared materials — raw and cleaned data, notebooks, clustering workflow, Power BI file and project summary.</p></div></div>
+      </div>
+    </article>
+
+    <!-- ============ APP STORE ============ -->
+    <article class="dash-panel reveal" id="panel-appstore" role="tabpanel" aria-labelledby="tab-appstore" data-focus="analytics etl" hidden>
+      <div class="dash-head">
+        <p class="cat">Big data analytics · NUS MTech · “App-stracting Insights”</p>
+        <h3>Mobile Application Analytics</h3>
+        <p>Ingesting Apple App Store and Google Play data at scale, wrangling it into
+          analysis-ready form, and modelling it two ways — classification and recommender models.
+          Built during my NUS MTech, drawing on the Big Data Analytics elective.</p>
+        <div class="dash-links">
+          <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/appStoreAnalytics/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/Michaelwwk/appStoreAnalytics" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-grid">
+          <div class="kpi"><b>~1m</b><span>App-detail rows ingested, Apple + Google Play</span></div>
+          <div class="kpi"><b>727,601</b><span>Reviews language-detected across 56 languages</span></div>
+          <div class="kpi"><b>48</b><span>GitHub Actions workflows running the pipeline</span></div>
+          <div class="kpi"><b>75.1%</b><span>Best revised install-classifier accuracy</span></div>
+        </div>
+
+        <h4>Pipeline — tap a stage</h4>
+        <div class="pipe-flow" data-stages="appstore">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">Scrape / API ingestion</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">EDA</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">Data wrangling</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">Classification models</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">Recommender models</button>
+        </div>
+        <div class="stage-detail" id="appstoreStage" aria-live="polite"></div>
+
+        <h4>What's in the repository</h4>
+        <p class="dash-sub">70 files in total. Switch the view to see the build from two angles:</p>
+        <div class="seg" role="group" aria-label="Repository contents view">
+          <button type="button" data-chart="appstore" data-view="files" aria-pressed="true">Files by type</button>
+          <button type="button" data-chart="appstore" data-view="parts" aria-pressed="false">Largest components</button>
+        </div>
+        <div class="chart" id="appstoreChart" aria-live="polite"></div>
+
+        <div class="dash-cols">
+          <div>
+            <h4>Classification models</h4>
+            <p>Predicting installs: an initial multi-class model reached 45.6% accuracy; the
+              revised binary models reached about 75.1%. Success-class recall stayed at
+              28–31% — better at ruling apps out than spotting winners.</p>
+          </div>
+          <div>
+            <h4>Recommender models</h4>
+            <p>Content-based competitor recommendation: on a password-manager test app,
+              Doc2Vec embeddings returned 5 of 5 password/security apps, beating structured
+              features and plain text similarity.</p>
+          </div>
+        </div>
+
+        <h4>Key findings</h4>
+        <ul class="findings"><li><strong>Scale:</strong> about 1 million app-detail rows ingested from the Apple App Store and Google Play; 727,601 reviews language-detected across 56 languages, with English accounting for 64.61%.</li><li><strong>Pipeline:</strong> 48 GitHub Actions workflows run ingestion, PySpark wrangling and modelling into Google BigQuery, with Power BI reporting on top.</li><li><strong>Install classification:</strong> accuracy improved from 45.6% (initial multi-class) to about 75.1% (revised binary models), though success-class recall of 28–31% means the model rules apps out better than it spots winners.</li><li><strong>Recommender:</strong> Doc2Vec embeddings returned 5 of 5 password/security apps for a password-manager test app — the chosen competitor-analysis approach.</li></ul>
+        <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; caveats</h5><p>Store data was scraped via APIs from public app-ID lists, so attributes were inconsistent between platforms and ingestion faced timeouts and throttling; cleaning, imputation and normalisation were needed before the stores could be compared. The recommender was validated qualitatively on test apps rather than with offline ranking metrics.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>“App-stracting Insights” was a five-person team project by Ang Mei Chi, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit and Ong Wee Yang. Michael presented the batch data processing and storage workstream — the GitHub Actions scheduling, BigQuery layout and pipeline plumbing.</p></div></div>
+      </div>
+    </article>
+
+    <!-- ============ SSIC ============ -->
+    <article class="dash-panel reveal" id="panel-ssic" role="tabpanel" aria-labelledby="tab-ssic" data-focus="analytics" hidden>
+      <div class="dash-head">
+        <p class="cat">Natural language processing · Team project of five</p>
+        <h3>SSIC Synchronisation</h3>
+        <p>Every Singapore business must declare a Singapore Standard Industrial Classification
+          (SSIC) code, but the diversity and complexity of real businesses make accurate
+          declaration hard. This team project uses NLP to enhance the accuracy of SSIC code
+          verification and declaration — reading a company's annual report and predicting its
+          code.</p>
+        <div class="dash-links">
+          <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/ssicsync/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/Michaelwwk/ssicsync" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-grid">
+          <div class="kpi"><b>5-digit</b><span>SSIC codes businesses must declare</span></div>
+          <div class="kpi"><b>74%</b><span>Section-level annual-report validation with FB-BART</span></div>
+          <div class="kpi"><b>99 / 98 / 96%</b><span>DistilBERT validation on DOS definitions (Section/Division/Group)</span></div>
+          <div class="kpi"><b>Top 3 / 5</b><span>Ranked code predictions per company</span></div>
+        </div>
+
+        <h4>Pipeline — tap a stage</h4>
+        <div class="pipe-flow" data-stages="ssic">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">Company list + annual reports</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">Summarisation (FB-BART)</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">Classification</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">Top-3 / top-5 codes</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">Streamlit app</button>
+        </div>
+        <div class="stage-detail" id="ssicStage" aria-live="polite"></div>
+
+        <h4>The prediction hierarchy — tap a level</h4>
+        <p class="dash-sub">Predictions are made at every level of the SSIC hierarchy, broad to
+          fine. Ten result workbooks compare summariser/classifier combinations at top-3 and
+          top-5 for each.</p>
+        <div class="theme-chips" role="group" aria-label="SSIC hierarchy level">
+          <button type="button" class="theme-chip" data-level="0" aria-pressed="true">1 · Section</button>
+          <button type="button" class="theme-chip" data-level="1" aria-pressed="false">2 · Division</button>
+          <button type="button" class="theme-chip" data-level="2" aria-pressed="false">3 · Group</button>
+          <button type="button" class="theme-chip" data-level="3" aria-pressed="false">4 · Class</button>
+          <button type="button" class="theme-chip" data-level="4" aria-pressed="false">5 · Sub-class</button>
+        </div>
+        <div class="stage-detail" id="ssicLevel" aria-live="polite"></div>
+
+        <h4>Models &amp; delivery</h4>
+        <div class="table-wrap">
+        <table class="model-table">
+          <thead><tr><th>Component</th><th>Role</th><th>Detail</th></tr></thead>
+          <tbody>
+            <tr><td>FB-BART summariser</td><td>Condenses annual-report text</td>
+              <td>Long reports reduced to the business-activity signal before classification</td></tr>
+            <tr><td>TF-IDF / transfer-learning classifiers</td><td>Multi-class SSIC prediction</td>
+              <td>Variants compared across all five hierarchy levels</td></tr>
+            <tr><td>Hugging Face (nusebacra)</td><td>Model hosting</td>
+              <td>Fine-tuned models published for reuse</td></tr>
+            <tr><td>Streamlit app</td><td>Results, prediction &amp; reference pages</td>
+              <td>A prediction and a reference page for each of the five levels</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <h4>Key findings</h4>
+        <ul class="findings"><li><strong>Phase I:</strong> adding web-scraped LinkedIn and corporate-website text to annual reports lifted Section-level validation from 36% to 56%, thanks to wider, more domain-specific vocabulary.</li><li><strong>Phase II — DistilBERT on DOS definitions:</strong> 99% (Section), 98% (Division) and 96% (Group) validation.</li><li><strong>Annual reports with FB-BART summarisation:</strong> 74% at Section level, and 70% / 61% / 40% across the Group model's Section, Division and Group predictions — summarisation improved every annual-report figure.</li></ul>
+        <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; caveats</h5><p>Declared SSIC codes are self-declared, so there is no independently verified ground truth: annual-report figures are validation agreement, assuming the declared code is correct. Entities may hold up to two codes, the SSIC list is refreshed every five years, and annual-report layouts are irregular — which is why targeted extraction plus summarisation mattered.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>A five-person team project by Ang Mei Chi, Lee Kuan Teng Roy, Liu Wudi, Michael Wong Wai Kit and Ong Wee Yang. Michael's repository is a public fork of the team repository (yorwel/ssicsync); fine-tuned models are hosted on Hugging Face and results are visualised in the team's Streamlit app.</p></div></div>
+      </div>
+    </article>
+
+    <!-- ============ INKSIGHT ============ -->
+    <article class="dash-panel reveal" id="panel-ink" role="tabpanel" aria-labelledby="tab-ink" data-focus="analytics" hidden>
+      <div class="dash-head">
+        <p class="cat">Natural language processing · Team project of five</p>
+        <h3>InkSightAnalyzer</h3>
+        <p>For HP Inc.'s printer and ink-cartridge business, customer feedback arrives through
+          Amazon, Walmart, Office Depot and surveys — valuable, but mixed positive, negative and
+          neutral at scale. This team project analyses that sentiment <em>by aspect</em>, so
+          product teams see what customers praise or fault, not just an overall score.</p>
+        <div class="dash-links">
+          <a class="repo-link primary" href="https://raw.githack.com/Michaelwwk/InkSightAnalyzer/main/dashboard/index.html" target="_blank" rel="noopener">Open project summary in browser <span aria-hidden="true">↗</span></a>
+          <a class="repo-link" href="https://github.com/Michaelwwk/InkSightAnalyzer" target="_blank" rel="noopener">View the code on GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="dash-body">
+        <div class="kpi-grid">
+          <div class="kpi"><b>4</b><span>Key aspects: Price, Customer Service, Product Quality, Delivery</span></div>
+          <div class="kpi"><b>~94%</b><span>Single-aspect DistilBERT classification accuracy</span></div>
+          <div class="kpi"><b>&gt;75%</b><span>Multilabel classifier — all metrics, training &amp; testing</span></div>
+          <div class="kpi"><b>~80%</b><span>ML sentiment accuracy, vs ~60% for lexicon methods</span></div>
+        </div>
+
+        <h4>Pipeline — tap a stage</h4>
+        <div class="pipe-flow" data-stages="ink">
+          <button type="button" class="stage-btn" data-stage="0" aria-pressed="true">Reviews from retail channels</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="1" aria-pressed="false">EDA &amp; processing</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="2" aria-pressed="false">DistilBERT aspects</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="3" aria-pressed="false">BART NLI sentiment</button><span class="pipe-arrow" aria-hidden="true">→</span>
+          <button type="button" class="stage-btn" data-stage="4" aria-pressed="false">Streamlit app</button>
+        </div>
+        <div class="stage-detail" id="inkStage" aria-live="polite"></div>
+
+        <h4>Deployed models</h4>
+        <div class="dash-cols">
+          <div>
+            <p><strong>DistilBERT (fine-tuned, Hugging Face)</strong> — multi-aspect
+              classification of review text: which aspects of the product each review is
+              actually talking about.</p>
+          </div>
+          <div>
+            <p><strong>Facebook BART-large-MNLI</strong> — sentiment analysis via
+              natural-language inference: whether the review's stance towards each aspect is
+              positive, negative or neutral.</p>
+          </div>
+        </div>
+        <p class="chart-note">Together they turn a pile of mixed reviews into an aspect-level
+          picture a product team can act on — and the Streamlit app lets users upload their own
+          CSV and download results.</p>
+
+        <h4>Key findings</h4>
+        <ul class="findings"><li><strong>Four key aspects:</strong> ten original labels were consolidated into Price, Customer Service, Product Quality and Delivery; more than 75% of reviews focused on a single aspect.</li><li><strong>Aspect classification:</strong> fine-tuned DistilBERT reached about 94% single-aspect accuracy and over 75% on all multilabel metrics, in training and testing.</li><li><strong>Sentiment:</strong> the ML approach reached about 80% accuracy versus about 60% for lexicon methods (TextBlob / VADER); Facebook BART-large-MNLI was selected for per-aspect sentiment in the deployed app.</li></ul>
+        <div class="scope-grid"><div class="scope-card"><h5>Scope &amp; caveats</h5><p>Star ratings and Likelihood-to-Recommend scores did not always agree with the sentiment in the text, introducing label noise. Modelling covered English reviews only, multi-product reviews could not be attributed per product, and no labelled multi-aspect sentiment data was available — the main gap identified for future work.</p></div><div class="scope-card"><h5>Team &amp; attribution</h5><p>A five-person team project (presented 27 October 2024) by Ang Mei Chi, Darius Chan Yak Weng, Lee Kuan Teng Roy, Liu Wudi and Michael Wong Wai Kit. Michael's repository is a public fork of the team repository (wd686/InkSightAnalyzer); models are hosted on Hugging Face and the app is deployed on Streamlit.</p></div></div>
+      </div>
+    </article>
+
+    <p class="proj-note">More code and project work: <a href="https://github.com/Michaelwwk" target="_blank" rel="noopener">github.com/Michaelwwk</a></p>
+  </section>
+
+  <section id="publications">
+    <div class="sec-head reveal">
+      <p class="kicker">Publications &amp; education</p>
+      <h2>Research grounding, formal training</h2>
+    </div>
+    <div class="two-col">
+      <div class="reveal">
+        <h3 class="pub-head">Peer-reviewed publications</h3>
+        <p class="pub-intro">Four co-authored papers;
+          my contributions centred on statistical analysis and manuscript preparation. Each title links to the paper at the journal.</p>
+        <div class="pub"><span class="n">01</span><div>
+          <h4><a href="https://link.springer.com/article/10.1007/s12603-021-1609-3" target="_blank" rel="noopener">Frailty and Quality of Life in Older Adults with Metabolic Syndrome — Findings from the Healthy Older People Everyday (HOPE) Study <span class="ext" aria-hidden="true">↗</span></a> <span class="journal">— Journal of Nutrition, Health and Aging</span></h4></div></div>
+        <div class="pub"><span class="n">02</span><div>
+          <h4><a href="https://ec.bioscientifica.com/view/journals/ec/10/8/EC-21-0223.xml" target="_blank" rel="noopener">Association of Central Obesity and High Body Mass Index with Function and Cognition in Older Adults <span class="ext" aria-hidden="true">↗</span></a> <span class="journal">— Endocrine Connections</span></h4></div></div>
+        <div class="pub"><span class="n">03</span><div>
+          <h4><a href="https://www.frontiersin.org/articles/10.3389/fendo.2021.765415/full" target="_blank" rel="noopener">Relationship of Fat Mass Index and Fat Free Mass Index with Body Mass Index and Association with Function, Cognition and Sarcopenia in Pre-Frail Older Adults <span class="ext" aria-hidden="true">↗</span></a> <span class="journal">— Frontiers in Endocrinology</span></h4></div></div>
+        <div class="pub"><span class="n">04</span><div>
+          <h4><a href="https://onlinelibrary.wiley.com/doi/10.1111/psyg.12841" target="_blank" rel="noopener">Comparison of Rapid Cognitive Screen against Montreal Cognitive Assessment in Screening for Cognitive Impairment in the Old and Old-Old <span class="ext" aria-hidden="true">↗</span></a> <span class="journal">— Psychogeriatrics</span></h4></div></div>
+      </div>
+      <div class="reveal">
+        <div class="edu">
+          <p class="when">JANUARY 2023 — NOVEMBER 2024</p>
+          <h3>Master of Technology in Enterprise Business Analytics</h3>
+          <p>National University of Singapore</p>
+          <p>Electives: Big Data Analytics · Practical Language Processing</p>
+        </div>
+        <div class="edu">
+          <p class="when">SEPTEMBER 2016 — APRIL 2020</p>
+          <h3>BSc (Hons) in Radiation Therapy</h3>
+          <p>Singapore Institute of Technology</p>
+          <p>Elective: Biostatistics</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="direction">
+    <div class="direction reveal">
+      <div>
+        <p class="kicker">Where I'm heading</p>
+        <h2>Towards data analytics leadership — technical depth, managerial reach</h2>
+        <p>My next step is a role in the middle of technical and managerial work: leading analytics
+          delivery and people, while staying close enough to the data to set technical direction,
+          review designs and coach analysts. The foundation is already there — end-to-end delivery
+          ownership, mentoring, documentation discipline and stakeholder partnership across
+          public-sector and healthcare settings. What I bring: technical depth, delivery
+          discipline, clear documentation and a mentoring mindset — ready to grow into analytics
+          leadership while staying close to the data.</p>
+      </div>
+      <ul>
+        <li>Delivery ownership<span>Requirements to production, with quality gates at SIT, UAT and PROD</span></li>
+        <li>Team mentoring<span>Dashboarding, ETL and database development coaching</span></li>
+        <li>Governance mindset<span>Data dictionaries, definitions and documentation people trust</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="contact reveal">
+      <h2>Let's talk about how I can help with your data</h2>
+      <p>Whether it's a BI estate that needs governing, pipelines that need building, or an
+        analytics team that needs a technically grounded lead — I'd welcome the conversation.
+        Based in Singapore; fluent in English and Mandarin.</p>
+      <div class="contact-actions">
+        <a class="btn btn-solid" href="mailto:michael.wongwk@outlook.com">michael.wongwk@outlook.com</a>
+        <button class="btn btn-ghost" id="copyEmail" type="button">Copy email address</button>
+        <button class="btn btn-ghost" id="copySummary" type="button">Copy a short summary to share</button>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/michaelwongwk/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/Michaelwwk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Michael Wong Wai Kit · Senior Data Analyst · Singapore</span>
+    <span>
+      <a href="mailto:michael.wongwk@outlook.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/michaelwongwk/" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="https://github.com/Michaelwwk" target="_blank" rel="noopener">GitHub</a>
+    </span>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  // Copy helpers (email + shareable summary)
+  var note = document.getElementById('copyNote');
+  function copyText(text, doneMsg){
+    function done(){ if (note) note.textContent = doneMsg; }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); }
+      catch(e){ if (note) note.textContent = text; }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
+  }
+  var emailBtn = document.getElementById('copyEmail');
+  if (emailBtn) emailBtn.addEventListener('click', function(){
+    copyText('michael.wongwk@outlook.com', 'Copied — michael.wongwk@outlook.com');
+  });
+  var summaryBtn = document.getElementById('copySummary');
+  if (summaryBtn) summaryBtn.addEventListener('click', function(){
+    copyText(
+      'Michael Wong Wai Kit — Senior Data Analyst in Singapore (DXC Technology, since Jul 2022) ' +
+      'specialising in business intelligence and ETL development. Business logic for 40 Tableau ' +
+      'dashboards, ETL over datasets of millions of records, three public-sector projects (ICA, ' +
+      'DSTA), four co-authored peer-reviewed papers, MTech in Enterprise Business Analytics (NUS). ' +
+      'Contact: michael.wongwk@outlook.com · linkedin.com/in/michaelwongwk',
+      'Short summary copied — ready to paste into an email or referral.');
+  });
+
+  // Focus finder: highlight relevant evidence, dim the rest (nothing hidden)
+  var chips = Array.prototype.slice.call(document.querySelectorAll('[data-focus-choice]'));
+  var focusables = Array.prototype.slice.call(document.querySelectorAll('[data-focus]'));
+  var status = document.getElementById('focusStatus');
+  var pill = document.getElementById('focusPill');
+  var pillLabel = document.getElementById('focusPillLabel');
+  var labels = {bi:'BI & dashboards', etl:'ETL & data engineering',
+                analytics:'Analytics & statistics', leadership:'Leadership & delivery'};
+  function setFocus(choice){
+    chips.forEach(function(c){
+      c.setAttribute('aria-pressed', c.getAttribute('data-focus-choice') === choice ? 'true' : 'false');
+    });
+    if (choice === 'all') {
+      document.body.removeAttribute('data-active-focus');
+      focusables.forEach(function(el){ el.classList.remove('focus-match'); });
+      if (status) status.textContent = 'Showing everything.';
+      if (pill) pill.classList.remove('show');
+      return;
+    }
+    document.body.setAttribute('data-active-focus', choice);
+    var count = 0;
+    focusables.forEach(function(el){
+      var match = (' ' + el.getAttribute('data-focus') + ' ').indexOf(' ' + choice + ' ') !== -1;
+      el.classList.toggle('focus-match', match);
+      if (match) count++;
+    });
+    if (status) status.textContent = 'Highlighting ' + count + ' pieces of evidence for ' +
+      labels[choice] + ' — scroll on; everything else is dimmed, nothing is hidden.';
+    if (pillLabel) pillLabel.textContent = 'Focus: ' + labels[choice];
+    if (pill) pill.classList.add('show');
+  }
+  chips.forEach(function(c){
+    c.addEventListener('click', function(){ setFocus(c.getAttribute('data-focus-choice')); });
+  });
+  var clearBtn = document.getElementById('focusClear');
+  if (clearBtn) clearBtn.addEventListener('click', function(){ setFocus('all'); });
+
+  // How I work steps
+  var stepText = {
+    clarify: ['Clarify — in practice',
+      'Gathering requirements with ICA business users so every number has agreed business logic ' +
+      'behind it, and partnering with clinicians across five specialties at SingHealth to frame ' +
+      'the decision before touching the data.'],
+    model: ['Model & build — in practice',
+      'Star and snowflake dimensional models for DSTA, post-ingestion ETL over datasets of ' +
+      'millions of records, and data dictionaries documenting every structure, field and ' +
+      'transformation so others can trust the result.'],
+    test: ['Test & release — in practice',
+      'Carrying a large-scale ICA project through Development, SIT, UAT and PROD, ' +
+      'including extract and live Tableau Hyper data sources behind 40 dashboards.'],
+    support: ['Support & improve — in practice',
+      'Production job scheduling coordinated with the DBA, defects resolved within SLAs, ' +
+      'dashboard improvements guided with users — and three analysts mentored in Tableau ' +
+      'Desktop and Server along the way.']
+  };
+  var stepBtns = Array.prototype.slice.call(document.querySelectorAll('.pipe-step[data-step]'));
+  var dTitle = document.getElementById('pipeDetailTitle');
+  var dText = document.getElementById('pipeDetailText');
+  stepBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      stepBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      var t = stepText[b.getAttribute('data-step')];
+      if (t && dTitle && dText){ dTitle.textContent = t[0]; dText.textContent = t[1]; }
+    });
+  });
+
+
+  // ---- Project summaries: tabs, charts, pipeline stages, theme filter ----
+  var dashTabs = Array.prototype.slice.call(document.querySelectorAll('[data-dash-tab]'));
+  function showDash(name, focusTab){
+    dashTabs.forEach(function(t){
+      var on = t.getAttribute('data-dash-tab') === name;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      var panel = document.getElementById('panel-' + t.getAttribute('data-dash-tab'));
+      if (panel) panel.hidden = !on;
+      if (on && focusTab) t.focus();
+    });
+    // Animate bars in the newly shown panel
+    var panel = document.getElementById('panel-' + name);
+    if (panel) animateBars(panel);
+  }
+  dashTabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ showDash(t.getAttribute('data-dash-tab'), false); });
+    t.addEventListener('keydown', function(e){
+      var j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % dashTabs.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + dashTabs.length) % dashTabs.length;
+      if (j !== null){ e.preventDefault(); showDash(dashTabs[j].getAttribute('data-dash-tab'), true); }
+    });
+  });
+
+  function animateBars(scope){
+    var fills = scope.querySelectorAll('.fill[data-w]');
+    Array.prototype.forEach.call(fills, function(f){ f.style.width = '0'; });
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      Array.prototype.forEach.call(fills, function(f){ f.style.width = f.getAttribute('data-w') + '%'; });
+    }); });
+  }
+
+  var chartData = {
+    gaming: {
+      platform: {
+        rows: [['PC', 92.3, '92.3%'], ['PS', 72.7, '72.7%'], ['PS4', 72.0, '72.0%'],
+               ['PS2', 68.0, '68.0%'], ['DS', 60.5, '60.5%'], ['PS3', 56.1, '56.1%']],
+        max: 100,
+        note: 'Share of games classified as profit “hits”, by platform, in the 826-game joined ' +
+              'set (overall hit rate 76.4%). PC titles hit far more often than PS3 titles — ' +
+              'platform economics, not review scores, drove the gap.'
+      },
+      scores: {
+        rows: [['Score 10', 112531, '112,531'], ['Score 9', 53489, '53,489'],
+               ['Score 8', 30271, '30,271'], ['Score 0', 20120, '20,120']],
+        max: 112531,
+        note: 'Player reviews are polarised: mean user score 7.62, median 9 — 39.6% of the ' +
+              '283,983 reviews are a perfect 10, while 7.1% are 0. Averages hide that split; ' +
+              'the distribution is the story.'
+      },
+      models: {
+        rows: [['Logistic Regression', 0.84, 'AUC 0.84*'], ['Random Forest', 0.78, 'AUC 0.78*'],
+               ['SVM', 0.71, 'AUC 0.71*'], ['Neural Net', 0.56, 'AUC 0.56*']],
+        max: 1,
+        note: 'Hit/miss classification performance (ROC AUC, as presented in the project ' +
+              'summary; notebook Logistic Regression: 74% accuracy, AUC 0.80). The simplest ' +
+              'model won — a useful reminder that complexity is not accuracy.'
+      }
+    },
+    appstore: {
+      files: {
+        rows: [['Workflow YAML', 48, '48'], ['Python modules', 8, '8'],
+               ['Notebooks', 6, '6'], ['Images', 4, '4'],
+               ['Other (PDF, README, requirements, .gitignore)', 4, '4']],
+        max: 48,
+        note: '70 files total: 48 GitHub Actions workflows alongside 22 project files. The ' +
+              'automation footprint is itself part of the engineering story.'
+      },
+      parts: {
+        rows: [['Classification notebook', 899, '~0.9 MB'], ['API ingestion test notebook', 846, '~0.85 MB'],
+               ['EDA notebook', 371, '~0.37 MB'], ['Recommender notebook', 146, '~0.15 MB'],
+               ['Wrangling module (largest .py)', 25, '25 KB']],
+        max: 899,
+        note: 'Where the work concentrates: modelling and ingestion testing dominate, with one ' +
+              'substantial wrangling module feeding both model families.'
+      }
+    }
+  };
+
+  function renderChart(name, view){
+    var el = document.getElementById(name + 'Chart');
+    var d = chartData[name] && chartData[name][view];
+    if (!el || !d) return;
+    var html = d.rows.map(function(r){
+      var pct = Math.max(2, Math.round(r[1] / d.max * 1000) / 10);
+      return '<div class="bar-row"><span class="bl">' + r[0] + '</span>' +
+        '<div class="track"><div class="fill" data-w="' + pct + '"></div></div>' +
+        '<span class="bv">' + r[2] + '</span></div>';
+    }).join('');
+    html += '<p class="chart-note">' + d.note + '</p>';
+    el.innerHTML = html;
+    animateBars(el);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chart]'), function(btn){
+    btn.addEventListener('click', function(){
+      var name = btn.getAttribute('data-chart');
+      Array.prototype.forEach.call(
+        document.querySelectorAll('[data-chart="' + name + '"]'),
+        function(b){ b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+      renderChart(name, btn.getAttribute('data-view'));
+    });
+  });
+  renderChart('gaming', 'platform');
+  renderChart('appstore', 'files');
+
+  var stageData = {
+    gaming: [
+      ['Ingest', 'Two sources brought together: 8,896 game sales records (2000–2020) and ' +
+        '283,983 Metacritic user reviews with scores and text.'],
+      ['Clean & harmonise', 'Platform labels and title naming reconciled across sources so the ' +
+        'same game is recognisable in both — the unglamorous step everything else depends on.'],
+      ['Join', '826 games matched across sales and Metacritic information. That join rate is ' +
+        'reported openly: it bounds how far the conclusions can be generalised.'],
+      ['Feature engineering', 'Production cost, platform, publisher/developer and score features ' +
+        'prepared for modelling; the profit “hit” label defined (76.4% hits).'],
+      ['Regression → classification', 'Revenue point-forecasts proved too weak (R² ≈ 0–0.49), so ' +
+        'the question was reframed as hit/miss classification — where Logistic Regression ' +
+        'reached 81% accuracy, AUC 0.84 as presented.'],
+      ['TF-IDF text mining', 'Review text mined separately for high and low scores: story, ' +
+        'graphics, gameplay and character delight players; money, bugs and servers anger them.']
+    ],
+    dengue: [
+      ['1 · Raw data sources', 'Inputs as collected: dengue case and death tables, monthly ' +
+        'weather, population, planning areas, hawker centres, parks and the Master Plan ' +
+        'waterbody layer.'],
+      ['2 · Cleaned data sources', 'Eleven dashboard-ready tables — daily cases, deaths, cases ' +
+        'joined with landmarks, and the supporting geography and context dimensions.'],
+      ['3 · Exploratory & formula', 'Python cleaning notebooks, planning-area and weather ' +
+        'scripts, and Excel coordinate-distance workbooks measuring case-to-case clustering ' +
+        'and distance to water bodies, parks and hawker centres.'],
+      ['4 · Orange K-Means', 'Planning areas clustered with K-Means in Orange Data Mining, ' +
+        'grouping areas with similar profiles for comparison in the dashboard.'],
+      ['Power BI dashboard', '“Dengue Project (2013–2020)” — the presentation layer, with ' +
+        'exported screenshots and a project summary in the repository.']
+    ],
+    appstore: [
+      ['Scrape / API ingestion', 'Separate ingestion paths per store — Apple App Store and ' +
+        'Google Play scraping notebooks and Python ingestion modules, plus API-based ingestion ' +
+        'testing.'],
+      ['EDA', 'An exploratory notebook over the ingested data before any modelling — checking ' +
+        'what the two stores actually give you, and where they differ.'],
+      ['Data wrangling', 'The largest Python module in the project (25 KB): transforming raw ' +
+        'store data into a consistent, analysis-ready form, with row-cleanup utilities.'],
+      ['Classification models', 'Supervised classification over the wrangled catalogue — the ' +
+        'largest notebook in the repository, backed by a shared models module.'],
+      ['Recommender models', 'A second modelling family on the same data: recommendation ' +
+        'rather than labelling. Orchestrated alongside 48 GitHub Actions workflow files.']
+    ]
+,
+    ssic: [
+      ['Company list + annual reports', 'Inputs are a list of companies with their annual-report PDFs (UEN in the filename), against SSIC reference files from SingStat / Department of Statistics.'],
+      ['Summarisation (FB-BART)', 'Annual reports are long; a Facebook-BART summariser condenses each report to its business-activity content before classification.'],
+      ['Classification', 'TF-IDF and transfer-learning multi-class classifiers predict the SSIC code from the summarised text.'],
+      ['Top-3 / top-5 codes', 'Ranked predictions at each of the five hierarchy levels — ten result workbooks compare the summariser/classifier combinations.'],
+      ['Streamlit app', 'Results, prediction and reference pages — a prediction page and a reference page for each level, with models hosted on Hugging Face (nusebacra).']
+    ],
+    ink: [
+      ['Reviews from retail channels', 'Customer feedback for HP printers and ink cartridges from Amazon, Walmart, Office Depot and surveys.'],
+      ['EDA & processing', 'Exploratory analysis and text processing in a sandbox environment before modelling.'],
+      ['DistilBERT aspects', 'A fine-tuned DistilBERT model classifies which aspects of the product each review discusses.'],
+      ['BART NLI sentiment', 'Facebook BART-large-MNLI judges sentiment towards each aspect via natural-language inference.'],
+      ['Streamlit app', 'Deployed app with CSV upload and download, models hosted on Hugging Face (nusebacra).']
+    ]
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-stages]'), function(flow){
+    var name = flow.getAttribute('data-stages');
+    var detail = document.getElementById(name + 'Stage');
+    var btns = Array.prototype.slice.call(flow.querySelectorAll('.stage-btn'));
+    function show(i){
+      btns.forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+      var s = stageData[name][i];
+      if (detail && s) detail.innerHTML = '<h5>' + s[0] + '</h5><p>' + s[1] + '</p>';
+    }
+    btns.forEach(function(b, i){ b.addEventListener('click', function(){ show(i); }); });
+    show(0);
+  });
+
+
+  // SSIC hierarchy level selector
+  var levelData = [
+    ['Section — the broadest level', 'The top of the SSIC hierarchy: the broad sector a business operates in. Easiest to predict, least specific.'],
+    ['Division', 'One step finer than Section — the app predicts and references codes at this level too.'],
+    ['Group', 'Mid-hierarchy: narrowing from sector towards the company\'s actual line of business.'],
+    ['Class', 'Fine-grained classification, where summarisation quality starts to matter most.'],
+    ['Sub-class — the finest level', 'The full 5-digit specificity businesses ultimately declare. The hardest level to predict — and the one that counts.']
+  ];
+  var levelDetail = document.getElementById('ssicLevel');
+  var levelBtns = Array.prototype.slice.call(document.querySelectorAll('[data-level]'));
+  function showLevel(i){
+    levelBtns.forEach(function(b, j){ b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
+    if (levelDetail) levelDetail.innerHTML = '<h5>' + levelData[i][0] + '</h5><p>' + levelData[i][1] + '</p>';
+  }
+  levelBtns.forEach(function(b, i){ b.addEventListener('click', function(){ showLevel(i); }); });
+  if (levelBtns.length) showLevel(0);
+
+  // Dengue theme filter
+  var themeGrid = document.getElementById('dengueTables');
+  var themeNote = document.getElementById('dengueThemeNote');
+  var themeLabels = {
+    cases: 'Highlighting the 3 case & outcome tables.',
+    places: 'Highlighting the 5 place & landmark tables (cases-with-landmarks counts here too).',
+    context: 'Highlighting the 4 weather & population context tables.'
+  };
+  Array.prototype.forEach.call(document.querySelectorAll('[data-theme-choice]'), function(btn){
+    btn.addEventListener('click', function(){
+      var choice = btn.getAttribute('data-theme-choice');
+      Array.prototype.forEach.call(document.querySelectorAll('[data-theme-choice]'), function(b){
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      if (!themeGrid) return;
+      if (choice === 'all') {
+        themeGrid.removeAttribute('data-theme');
+        Array.prototype.forEach.call(themeGrid.querySelectorAll('.table-card'), function(c){
+          c.classList.remove('theme-match');
+        });
+        if (themeNote) themeNote.textContent = 'Showing all 11 cleaned tables.';
+        return;
+      }
+      themeGrid.setAttribute('data-theme', choice);
+      Array.prototype.forEach.call(themeGrid.querySelectorAll('.table-card'), function(c){
+        var match = (' ' + c.getAttribute('data-theme') + ' ').indexOf(' ' + choice + ' ') !== -1;
+        c.classList.toggle('theme-match', match);
+      });
+      if (themeNote) themeNote.textContent = themeLabels[choice];
+    });
+  });
+
+  // Reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+      });
+    }, {threshold: 0.08});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // Active nav link
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && map[en.target.id]) {
+          links.forEach(function(a){ a.classList.remove('active'); });
+          map[en.target.id].classList.add('active');
+        }
+      });
+    }, {rootMargin: '-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){
+      var s = document.getElementById(id);
+      if (s) so.observe(s);
+    });
+  }
+})();
+</script>
+</body>
+</html>
